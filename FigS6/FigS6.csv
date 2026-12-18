@@ -1,0 +1,11 @@
+partition,distance,cut_edges,percent_of_cut
+METIS,1,2504,47.4
+METIS,2,1907,36.1
+METIS,3,873,16.5
+METIS,4,3,0.1
+METIS,5,0,0.0
+Potts,1,3756,73.1
+Potts,2,1383,26.9
+Potts,3,0,0.0
+Potts,4,0,0.0
+Potts,5,0,0.0
