@@ -1,0 +1,53 @@
+{
+  "title": "Code and data for A programmable probabilistic computer with one million p-bits",
+  "description": "Figure data, MATLAB plotting scripts, and spin-glass instances accompanying the paper. The CSV data are licensed CC BY 4.0; the MATLAB code is licensed MIT. See the LICENSE file for the terms.",
+  "creators": [
+    {
+      "name": "Aadit, Navid Anjum"
+    },
+    {
+      "name": "Zhang, Xiuqi"
+    },
+    {
+      "name": "Chowdhury, Shuvro"
+    },
+    {
+      "name": "Callahan-Coray, Kevin"
+    },
+    {
+      "name": "Lee, Kyle"
+    },
+    {
+      "name": "Bunaiyan, Saleh"
+    },
+    {
+      "name": "Seshan, Sanjay"
+    },
+    {
+      "name": "Thomas, Clayton"
+    },
+    {
+      "name": "Twigg, Jason"
+    },
+    {
+      "name": "Seawright, Andrew"
+    },
+    {
+      "name": "Brewer, Forrest"
+    },
+    {
+      "name": "Srimani, Tathagata"
+    },
+    {
+      "name": "Camsari, Kerem Y."
+    }
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2606.25313",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}
