@@ -9,7 +9,7 @@
 clear; close all;
 T = readtable('FigS12b.csv');
 
-show_band = true; optimal_eta = 240; optimal_band = optimal_eta * [1/1.3, 1.3];
+show_band = true; conservative_eta = 240; conservative_band = conservative_eta * [1/1.3, 1.3];
 font_size = 20; marker_size = 8; line_width = 1.2; thin_lw = 0.62;
 sched       = {'linear', 'geometric'};
 cmp_colors  = [0.000 0.447 0.741; 0.850 0.325 0.098];   % linear: blue circles, geometric: orange squares
@@ -24,7 +24,7 @@ xl = [10^(L0 - 0.1*dL), 10^(L1 + 0.1*dL)]; yl = [0.1 0.4];
 figure('Color', 'w', 'Position', [80 80 900 660]); ax = gca; hold(ax, 'on');
 set(ax, 'OuterPosition', [0.03 0.04 0.95 0.94]);   % margin that keeps the axis labels inside the page
 if show_band
-    patch(ax, optimal_band([1 2 2 1]), yl([1 1 2 2]), [0.3010 0.7450 0.9330], 'FaceAlpha', 0.36, ...
+    patch(ax, conservative_band([1 2 2 1]), yl([1 1 2 2]), [0.3010 0.7450 0.9330], 'FaceAlpha', 0.36, ...
           'EdgeColor', 'none', 'HandleVisibility', 'off');
 end
 h = gobjects(1, 2);
@@ -44,7 +44,7 @@ for d = [2 1]
     fprintf('%-9s: kappa_f(inf) = %.4f, kappa_f(0) = %.4f, %d FPGA eta\n', sched{d}, kInf, k0, numel(e));
 end
 if show_band
-    text(ax, optimal_band(2) * 1.3, 0.27, {'optimal', 'ratio'}, 'HorizontalAlignment', 'left', ...
+    text(ax, conservative_band(1) / 1.3, 0.165, {'conservative', 'ratio'}, 'HorizontalAlignment', 'right', ...
          'FontWeight', 'bold', 'FontSize', font_size - 6);
 end
 set(ax, 'XScale', 'log', 'FontSize', font_size, 'FontWeight', 'bold', 'FontName', 'Arial', 'LineWidth', thin_lw);

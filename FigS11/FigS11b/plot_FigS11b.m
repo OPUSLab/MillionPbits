@@ -10,7 +10,7 @@
 clear; close all;
 T = readtable('FigS11b.csv');
 
-show_band = true; optimal_eta = 240; optimal_band = optimal_eta * [1/1.3, 1.3];   % eta_threshold, Eq. (S.6)
+show_band = true; conservative_eta = 240; conservative_band = conservative_eta * [1/1.3, 1.3];   % eta_threshold, Eq. (S.6)
 font_size = 20; marker_size = 10; line_width = 1.2; thin_lw = 0.62;
 FPGA_colors = [0.00 0.20 0.80; 0.50 0.00 0.60; 0.00 0.60 0.35; 0.70 0.20 0.20; ...
                0.25 0.25 0.25; 0.30 0.30 0.70; 0.20 0.60 0.80];
@@ -29,8 +29,8 @@ L0 = log10(min(eta)); L1 = log10(max(eta)); dL = L1 - L0;
 xl = [10^(L0 - 0.1*dL), 10^(L1 + 0.1*dL)];
 yv = [kF; k0; kInf]; dy = max(yv) - min(yv); yl = [min(yv) - 0.3*dy, max(yv) + 0.4*dy];
 if show_band
-    patch(ax, optimal_band([1 2 2 1]), yl([1 1 2 2]), [0.3010 0.7450 0.9330], 'FaceAlpha', 0.36, 'EdgeColor', 'none');
-    text(ax, optimal_band(1) / 1.2, yl(1) + 0.09*diff(yl), {'optimal', 'ratio'}, 'HorizontalAlignment', 'right', ...
+    patch(ax, conservative_band([1 2 2 1]), yl([1 1 2 2]), [0.3010 0.7450 0.9330], 'FaceAlpha', 0.36, 'EdgeColor', 'none');
+    text(ax, conservative_band(1) / 1.2, yl(1) + 0.09*diff(yl), {'conservative', 'ratio'}, 'HorizontalAlignment', 'right', ...
          'FontWeight', 'bold', 'FontSize', font_size - 5);
 end
 for k = 1:numel(eta)
@@ -40,7 +40,7 @@ for k = 1:numel(eta)
 end
 plot(ax, xl, kInf * [1 1], '--', 'Color', [0.85 0.10 0.10], 'LineWidth', 1.2);
 plot(ax, xl, k0   * [1 1], '--', 'Color', [0.45 0.45 0.45], 'LineWidth', 1.2);
-text(ax, optimal_band(1) / 1.1, kInf + 0.02*diff(yl), '\eta = \infty (GPU, exact)', 'HorizontalAlignment', 'right', ...
+text(ax, conservative_band(1) / 1.1, kInf + 0.02*diff(yl), '\eta = \infty (GPU, exact)', 'HorizontalAlignment', 'right', ...
      'VerticalAlignment', 'bottom', 'FontWeight', 'bold', 'FontSize', font_size - 3);
 text(ax, xl(1) * 1.5, k0 + 0.02*diff(yl), '\eta = 0 (no comm)', 'VerticalAlignment', 'bottom', ...
      'FontWeight', 'bold', 'FontSize', font_size - 3);

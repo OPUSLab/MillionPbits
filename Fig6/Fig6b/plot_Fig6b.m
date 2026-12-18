@@ -10,7 +10,7 @@ clear; close all;
 T = readtable('Fig6b.csv');
 
 font_size = 20; legend_fs = 6; marker_size = 10; line_width = 1.2; thin_lw = 0.62;
-show_band = true; optimal_eta = 124; optimal_band = optimal_eta * [1/1.1, 1.1];   % ratio of Eq. (2) for this partition
+show_band = true; conservative_eta = 124; conservative_band = conservative_eta * [1/1.1, 1.1];   % ratio of Eq. (2) for this partition
 FPGA_colors = [0.00 0.20 0.80; 0.50 0.00 0.60; 0.00 0.60 0.35; 0.70 0.20 0.20; ...
                0.25 0.25 0.25; 0.30 0.30 0.70; 0.20 0.60 0.80];
 marker_pool = {'o','s','d','^','v','>','<','p','h','x','+'};
@@ -39,8 +39,8 @@ L0 = log10(min(eta)); L1 = log10(max(eta)); dL = max(L1 - L0, 1);
 xl = [10^(L0 - 0.2*dL), 10^(L1 + 0.2*dL)]; xlim(ax, xl);
 yv = [kF; kap_gpu]; dy = max(yv) - min(yv); yl = [min(yv) - 0.3*dy, max(yv) + 0.3*dy]; ylim(ax, yl);
 if show_band
-    patch(ax, optimal_band([1 2 2 1]), yl([1 1 2 2]), [0.3010 0.7450 0.9330], 'FaceAlpha', 0.36, 'EdgeColor', 'none', 'HandleVisibility', 'off');
-    text(ax, optimal_band(1) / 1.3, yl(1) + 0.12*diff(yl), {'optimal', 'ratio'}, 'HorizontalAlignment', 'right', ...
+    patch(ax, conservative_band([1 2 2 1]), yl([1 1 2 2]), [0.3010 0.7450 0.9330], 'FaceAlpha', 0.36, 'EdgeColor', 'none', 'HandleVisibility', 'off');
+    text(ax, conservative_band(1) / 1.3, yl(1) + 0.12*diff(yl), {'conservative', 'ratio'}, 'HorizontalAlignment', 'right', ...
          'FontWeight', 'bold', 'FontSize', font_size - 6);
 end
 plot(ax, xl, kap_gpu * [1 1], '--', 'Color', [0.85 0.10 0.10], 'LineWidth', 1.2, 'HandleVisibility', 'off');

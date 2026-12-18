@@ -9,7 +9,7 @@
 % =====================================================================
 clear; close all;
 T = readtable('Fig3d.csv');
-show_marker = true; optimal_S = 0.33;                  % optimal-S marker of the inset (S = 1/3)
+show_marker = true; conservative_S = 0.33;             % conservative-S marker of the inset (S = 1/3)
 isS = isfinite(T.S) & T.S > 0;
 [S_list, o] = sort(T.S(isS)); kS = T.kappa_f(isS); kS = kS(o);
 kExact = T.kappa_f(T.S == 0); kNo = T.kappa_f(isinf(T.S));
@@ -60,9 +60,9 @@ ax.XMinorTick = 'off'; ylim(ax,[0.05 0.33]); yticks(ax,[0.10 0.15 0.20 0.25 0.30
 plot(ax, xlim(ax), kExact*[1 1], '--', 'Color',[1 0 0], 'LineWidth',1.8);
 plot(ax, xlim(ax), kNo*[1 1],    '--', 'Color',[0.5 0.5 0.5], 'LineWidth',1.8);
 if show_marker
-    patch(ax, optimal_S*[1/1.05 1.05 1.05 1/1.05], [0.05 0.05 0.33 0.33], [0.3010 0.7450 0.9330], ...
+    patch(ax, conservative_S*[1/1.05 1.05 1.05 1/1.05], [0.05 0.05 0.33 0.33], [0.3010 0.7450 0.9330], ...
           'FaceAlpha',0.36, 'EdgeColor','none');
-    text(ax, 1, 0.084, {'optimal','S'}, 'HorizontalAlignment','center', 'FontSize',font_size-4, 'FontWeight','bold', 'FontName','Arial');
+    text(ax, 1, 0.084, {'conservative','S'}, 'HorizontalAlignment','center', 'FontSize',font_size-4, 'FontWeight','bold', 'FontName','Arial');
 end
 text(ax, 1.2e4, kExact + 0.005, 'GPU, exact', 'VerticalAlignment','bottom', 'FontSize',font_size-4, 'FontWeight','bold', 'FontName','Arial');
 text(ax, 1.2e4, kNo - 0.005,    'no comm',    'VerticalAlignment','top',    'FontSize',font_size-4, 'FontWeight','bold', 'FontName','Arial');
@@ -74,7 +74,7 @@ print(gcf, 'Fig3d.pdf', '-dpdf');
 % ---------------- inset: S <= 10 ----------------
 figure('Color','w','Position',[240 240 1400 1000]); ax2 = gca; hold(ax2,'on');
 if show_marker
-    patch(ax2, optimal_S*[1/1.05 1.05 1.05 1/1.05], [0.235 0.235 0.275 0.275], [0.3010 0.7450 0.9330], ...
+    patch(ax2, conservative_S*[1/1.05 1.05 1.05 1/1.05], [0.235 0.235 0.275 0.275], [0.3010 0.7450 0.9330], ...
           'FaceAlpha',0.36, 'EdgeColor','none');
 end
 for j = find(S_list(:).' <= 10)
